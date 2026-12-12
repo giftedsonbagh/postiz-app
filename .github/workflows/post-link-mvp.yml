@@ -1,0 +1,25 @@
+name: Post Link MVP
+on:
+  push:
+    paths:
+      - 'post-link/**'
+      - '.github/workflows/post-link-mvp.yml'
+  pull_request:
+    paths:
+      - 'post-link/**'
+      - '.github/workflows/post-link-mvp.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: post-link
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: node --check server.mjs && node --check public/app.js
